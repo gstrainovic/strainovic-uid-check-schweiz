@@ -1,0 +1,25 @@
+name: uid-check-e2e
+# Echte WordPress-Umgebung für den End-to-End-Test: docker compose up -d, dann ./e2e.sh und ./block-checkout.sh
+services:
+  db:
+    image: mariadb:11
+    environment: { MARIADB_ROOT_PASSWORD: root, MARIADB_DATABASE: wp, MARIADB_USER: wp, MARIADB_PASSWORD: wp }
+  wp:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports: ["8089:80"]
+    environment: { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: wp, WORDPRESS_DB_NAME: wp }
+    volumes:
+      - wp:/var/www/html
+      - ../plugin/strainovic-uid-check-schweiz:/var/www/html/wp-content/plugins/strainovic-uid-check-schweiz:ro
+  cli:
+    image: wordpress:cli-php8.3
+    depends_on: [wp]
+    user: "33:33"
+    environment: { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: wp, WORDPRESS_DB_NAME: wp, HOME: /tmp }
+    volumes:
+      - wp:/var/www/html
+      - ../plugin/strainovic-uid-check-schweiz:/var/www/html/wp-content/plugins/strainovic-uid-check-schweiz:ro
+    entrypoint: ["sleep", "infinity"]
+volumes:
+  wp:

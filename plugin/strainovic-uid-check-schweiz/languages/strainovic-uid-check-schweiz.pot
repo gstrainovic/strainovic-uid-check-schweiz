@@ -1,0 +1,68 @@
+# Copyright (C) 2026 Strainovic IT
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Strainovic UID Check Schweiz 0.2.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/strainovic-uid-check-schweiz\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-28T16:00:56+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: strainovic-uid-check-schweiz\n"
+
+#. Plugin Name of the plugin
+#: strainovic-uid-check-schweiz.php
+msgid "Strainovic UID Check Schweiz"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: strainovic-uid-check-schweiz.php
+msgid "https://www.strainovic-it.ch/uid-check/"
+msgstr ""
+
+#. Description of the plugin
+#: strainovic-uid-check-schweiz.php
+msgid "Validates the Swiss business identification number (UID, CHE-123.456.789) in WooCommerce checkout and Contact Form 7 forms against the federal UID register."
+msgstr ""
+
+#. Author of the plugin
+#: strainovic-uid-check-schweiz.php
+msgid "Strainovic IT"
+msgstr ""
+
+#. Author URI of the plugin
+#: strainovic-uid-check-schweiz.php
+msgid "https://www.strainovic-it.ch/"
+msgstr ""
+
+#: src/BlockCheckout.php:33
+msgid "Company UID (CHE-123.456.789)"
+msgstr ""
+
+#: src/BlockCheckout.php:34
+msgid "Company UID (CHE-123.456.789, optional)"
+msgstr ""
+
+#: src/Meldung.php:17
+msgid "The UID is invalid. Expected format: CHE-123.456.789."
+msgstr ""
+
+#. translators: %1$s: UID in the format CHE-123.456.789
+#: src/Meldung.php:19
+#, php-format
+msgid "The UID %1$s is not listed in the UID register."
+msgstr ""
+
+#. translators: %1$s: UID in the format CHE-123.456.789
+#: src/Meldung.php:21
+#, php-format
+msgid "The company with the UID %1$s is deleted in the UID register."
+msgstr ""
+
+#: src/WooCommerce.php:28
+msgid "UID (Swiss business identification number)"
+msgstr ""
