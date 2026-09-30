@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Strainovic UID Check Schweiz 0.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/strainovic-uid-"
 "check-schweiz\n"
-"POT-Creation-Date: 2026-09-28T16:00:56+00:00\n"
+"POT-Creation-Date: 2026-09-30T04:00:43+00:00\n"
 "PO-Revision-Date: 2026-09-27 14:40+0200\n"
 "Last-Translator: Strainovic IT <info@strainovic-it.ch>\n"
 "Language-Team: Français\n"
@@ -60,6 +60,9 @@ msgstr "Le numéro IDE %1$s ne figure pas dans le registre IDE."
 #, php-format
 msgid "The company with the UID %1$s is deleted in the UID register."
 msgstr "L’entreprise avec le numéro IDE %1$s est radiée du registre IDE."
+
+msgid "Donate"
+msgstr "Faire un don"
 
 msgid "UID (Swiss business identification number)"
 msgstr "IDE (numéro d’identification des entreprises)"

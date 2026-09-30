@@ -31,7 +31,7 @@ final class PluginKopfTest extends TestCase
         self::assertMatchesRegularExpression('/^ \* Version:\s+' . preg_quote(Plugin::VERSION, '/') . '$/m', self::kopf());
         self::assertMatchesRegularExpression('/^ \* Plugin URI:\s+https:\/\/www\.strainovic-it\.ch\/uid-check\/$/m', self::kopf());
         self::assertStringNotContainsString('zefix-uid-check', self::readme(), 'readme verlinkt die alte Produktseite');
-        self::assertSame('0.2.1', Plugin::VERSION);
+        self::assertSame('0.2.2', Plugin::VERSION);
         self::assertSame(self::SLUG, Plugin::DOMAIN);
     }
 

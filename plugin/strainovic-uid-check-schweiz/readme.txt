@@ -5,7 +5,7 @@ Tags: uid, switzerland, woocommerce, checkout, contact form 7
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,9 @@ No. Public queries of the UID register are free and need no login.
 1. WooCommerce checkout (block): a UID that is not listed in the UID register is rejected before the order is placed.
 
 == Changelog ==
+
+= 0.2.2 =
+* Donation link on the plugins page.
 
 = 0.2.1 =
 * Renamed to "Strainovic UID Check Schweiz" with the slug and text domain strainovic-uid-check-schweiz; the Checkout block field is now strainovic-uid-check-schweiz/uid.

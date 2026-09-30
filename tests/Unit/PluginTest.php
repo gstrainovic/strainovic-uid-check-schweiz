@@ -31,6 +31,8 @@ final class PluginTest extends TestCase
         Functions\when('plugin_basename')->justReturn('strainovic-uid-check-schweiz/strainovic-uid-check-schweiz.php');
         require __DIR__ . '/../../plugin/strainovic-uid-check-schweiz/strainovic-uid-check-schweiz.php';
         self::assertNotFalse(has_action('plugins_loaded', [Plugin::class, 'starten']));
+        // Spendenlink in der Plugin-Liste direkt aus der Hauptdatei, damit er auch neben dem Pro-Add-on erscheint
+        self::assertNotFalse(has_filter('plugin_row_meta'));
     }
 
     public function test_bindet_woocommerce_und_cf7_nur_wenn_vorhanden(): void
