@@ -3,7 +3,7 @@
  * Plugin Name:       Strainovic UID Check Schweiz
  * Plugin URI:        https://www.strainovic-it.ch/uid-check/
  * Description:       Validates the Swiss business identification number (UID, CHE-123.456.789) in WooCommerce checkout and Contact Form 7 forms against the federal UID register.
- * Version:           0.2.2
+ * Version:           0.3.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Strainovic IT

@@ -26,7 +26,11 @@ final class Pruefung
         $this->schreiben = $schreiben;
     }
 
-    public function pruefen(string $eingabe): Ergebnis
+    /**
+     * @param bool $frisch true: das Register fragen statt den Zwischenspeicher zu lesen (das Ergebnis wird trotzdem
+     *                     abgelegt), wenn der Zeitpunkt der Prüfung weitergegeben wird
+     */
+    public function pruefen(string $eingabe, bool $frisch = false): Ergebnis
     {
         if (trim($eingabe) === '') {
             return new Ergebnis(true);
@@ -37,7 +41,7 @@ final class Pruefung
         }
 
         $schluessel = 'uidcs_' . $uid->ziffern();
-        $gespeichert = ($this->lesen)($schluessel);
+        $gespeichert = $frisch ? null : ($this->lesen)($schluessel);
         if ($gespeichert === 'unbekannt') {
             $firma = null;
         } elseif ($gespeichert instanceof Firma) {

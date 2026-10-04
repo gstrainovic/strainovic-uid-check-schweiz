@@ -108,6 +108,70 @@ final class WordPressTest extends TestCase
         $cf7->registrieren();
         self::assertNotFalse(has_filter('wpcf7_validate_text', [$cf7, 'validieren']));
         self::assertNotFalse(has_filter('wpcf7_validate_text*', [$cf7, 'validieren']));
+        self::assertNotFalse(has_filter('strainovic_uid_check_schweiz_cf7_report', [$cf7, 'bericht']));
+    }
+
+    /** Andere Plugins (etwa ein Formular-zu-CRM-Connector) holen das Prüfergebnis der laufenden Übermittlung. */
+    public function test_cf7_stellt_pruefbericht_der_uebermittlung_bereit(): void
+    {
+        Functions\when('wp_unslash')->returnArg();
+        Functions\when('sanitize_text_field')->alias('trim');
+        $abfragen = 0;
+        $body = (string) file_get_contents(__DIR__ . '/../fixtures/getbyuid-aktiv-mwst.xml');
+        $register = new UidRegister(function () use (&$abfragen, $body): array {
+            $abfragen++;
+            return ['status' => 200, 'body' => $body];
+        });
+        // Zwischenspeicher hält einen alten Eintrag: für den Bericht wird trotzdem frisch gefragt
+        $alt = (new Pruefung($register, fn () => null, function (): void {}))->pruefen('CHE-353.272.857')->firma;
+        $abfragen = 0;
+        $pruefung = new Pruefung($register, fn () => $alt, function (): void {});
+        $cf7 = new ContactForm7($pruefung, fn () => 1791201780);
+        $ergebnis = new class {
+            public function invalidate($tag, string $meldung): void {}
+        };
+
+        self::assertNull($cf7->bericht(null), 'vor der Prüfung gibt es keinen Bericht');
+        $_POST = ['uid' => 'che353272857'];
+        $cf7->validieren($ergebnis, (object) ['name' => 'uid', 'basetype' => 'text']);
+        $_POST = [];
+
+        self::assertSame(1, $abfragen);
+        self::assertSame([
+            'uid' => 'CHE-353.272.857',
+            'status' => 'active',
+            'register_reached' => true,
+            'checked_at' => '2026-10-05T12:03:00Z',
+            'company' => [
+                'name' => 'Swisscom Broadcast AG',
+                'legal_form' => $alt->rechtsform,
+                'street' => $alt->strasse,
+                'postcode' => $alt->plz,
+                'city' => $alt->ort,
+                'canton' => $alt->kanton,
+                'vat_registered' => $alt->mwstPflichtig,
+            ],
+        ], $cf7->bericht(null));
+    }
+
+    public function test_cf7_bericht_bei_registerausfall_und_leerem_feld(): void
+    {
+        Functions\when('wp_unslash')->returnArg();
+        Functions\when('sanitize_text_field')->alias('trim');
+        $pruefung = new Pruefung(new UidRegister(fn () => ['status' => 503, 'body' => '']), fn () => null, function (): void {});
+        $cf7 = new ContactForm7($pruefung, fn () => 1791201780);
+        $ergebnis = new class {
+            public function invalidate($tag, string $meldung): void {}
+        };
+        $_POST = ['uid' => 'CHE-353.272.857'];
+        $cf7->validieren($ergebnis, (object) ['name' => 'uid', 'basetype' => 'text']);
+        self::assertSame(['uid' => 'CHE-353.272.857', 'status' => 'unverified', 'register_reached' => false,
+            'checked_at' => '2026-10-05T12:03:00Z', 'company' => null], $cf7->bericht(null));
+
+        $_POST = ['uid' => ''];
+        $cf7->validieren($ergebnis, (object) ['name' => 'uid', 'basetype' => 'text']);
+        self::assertNull($cf7->bericht(null), 'leeres UID-Feld: kein Bericht');
+        $_POST = [];
     }
 
     public function test_transport_nutzt_wp_remote_post(): void

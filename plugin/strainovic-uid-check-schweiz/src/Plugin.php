@@ -5,7 +5,7 @@ namespace StrainovicIT\UidCheck;
 
 final class Plugin
 {
-    public const VERSION = '0.2.2';
+    public const VERSION = '0.3.0';
     public const DOMAIN = 'strainovic-uid-check-schweiz';
     private const DAUER = 86400;
 

@@ -56,6 +56,17 @@ final class PruefungTest extends TestCase
         self::assertSame(1, $this->abfragen, 'zweite Prüfung kommt aus dem Zwischenspeicher');
     }
 
+    public function test_frische_pruefung_fragt_das_register_trotz_zwischenspeicher(): void
+    {
+        $p = $this->pruefung('getbyuid-aktiv-mwst.xml');
+        $p->pruefen('CHE-353.272.857');
+        $e = $p->pruefen('CHE-353.272.857', true);
+        self::assertTrue($e->ok);
+        self::assertSame('Swisscom Broadcast AG', $e->firma->name);
+        self::assertSame(2, $this->abfragen, 'frisch heisst: Register fragen, nicht den Speicher lesen');
+        self::assertArrayHasKey('uidcs_353272857', $this->cache, 'das frische Ergebnis wird trotzdem abgelegt');
+    }
+
     public function test_geloeschte_firma_wird_abgelehnt(): void
     {
         $e = $this->pruefung('getbyuid-geloescht.xml')->pruefen('CHE-102.600.559');
