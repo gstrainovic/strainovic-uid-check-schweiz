@@ -1,9 +1,9 @@
 === Strainovic UID Check Schweiz ===
 Contributors: gstrainovic
 Donate link: https://www.strainovic-it.ch/spenden/
-Tags: uid, switzerland, woocommerce, checkout, contact form 7
+Tags: uid, zefix, schweiz, switzerland, woocommerce
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.3.0
 License: GPLv2 or later

@@ -160,6 +160,59 @@ final class UebersetzungenTest extends TestCase
         }
     }
 
+    /** de_DE ist auf translate.wordpress.org der informelle Zweig (du), «Sie» gehört nur nach de_DE formal und de_CH. */
+    public function test_deutschland_deutsch_der_basis_duzt(): void
+    {
+        foreach (self::po(self::ordner('strainovic-uid-check-schweiz') . '/languages/strainovic-uid-check-schweiz-de_DE.po') as $id => $text) {
+            self::assertDoesNotMatchRegularExpression('/\b(Sie|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres)\b/u', $text, "de_DE siezt in «{$id}»");
+        }
+    }
+
+    /** it_IT duzt wie die WordPress-Übersetzung: keine Höflichkeitsform mit «voi» (Installatelo, vostro, potete). */
+    #[DataProvider('plugins')]
+    public function test_italienisch_duzt(string $slug): void
+    {
+        foreach (self::po(self::ordner($slug) . '/languages/' . $slug . '-it_IT.po') as $id => $text) {
+            self::assertDoesNotMatchRegularExpression(
+                '/\b\w+(?:ate|ete|ite)(?:lo|la|li|le|ne|vi)\b|\bvostr[oaie]\b|\b(?:voi|potete|dovete|avete|siete)\b/iu',
+                $text,
+                "it_IT mit Voi-Form in «{$id}»",
+            );
+        }
+    }
+
+    /**
+     * Style Guide der Polyglots: Pluginnamen werden nie übersetzt. Der Eintrag «Plugin Name of the plugin» bleibt
+     * englisch, und jeder Satz, der den Namen eines Plugins des Repos (Basis oder Pro) nennt, nennt ihn unverändert.
+     */
+    #[DataProvider('sprachen')]
+    public function test_pluginname_bleibt_unuebersetzt(string $slug, string $sprache): void
+    {
+        $po = self::po(self::ordner($slug) . '/languages/' . $slug . '-' . $sprache . '.po');
+        $name = self::pluginname($slug);
+
+        self::assertSame($name, $po[$name] ?? null, "{$sprache}: Pluginname übersetzt");
+        foreach ($po as $id => $text) {
+            foreach (self::vorhandene() as $anderes) {
+                // voll und ohne «Strainovic», wie im Menü
+                foreach ([self::pluginname($anderes), (string) preg_replace('/^Strainovic (IT )?/', '', self::pluginname($anderes))] as $n) {
+                    if (str_contains($id, $n)) {
+                        self::assertStringContainsString($n, $text, "{$sprache}: «{$n}» übersetzt in «{$id}»");
+                    }
+                }
+            }
+        }
+    }
+
+    private static function pluginname(string $slug): string
+    {
+        $kopf = (string) file_get_contents(self::ordner($slug) . '/' . $slug . '.php');
+        self::assertMatchesRegularExpression('/^ \* Plugin Name:\s+(.+)$/m', $kopf, "{$slug}: Plugin Name fehlt");
+        preg_match('/^ \* Plugin Name:\s+(.+)$/m', $kopf, $m);
+
+        return trim($m[1]);
+    }
+
     #[DataProvider('plugins')]
     public function test_plugin_kopf_nennt_domain_path(string $slug): void
     {

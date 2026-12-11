@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Strainovic UID Check Schweiz 0.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/strainovic-uid-"
 "check-schweiz\n"
-"POT-Creation-Date: 2026-09-30T04:00:43+00:00\n"
+"POT-Creation-Date: 2026-10-09T13:59:57+00:00\n"
 "PO-Revision-Date: 2026-09-27 14:40+0200\n"
 "Last-Translator: Strainovic IT <info@strainovic-it.ch>\n"
 "Language-Team: Français\n"
@@ -49,7 +49,7 @@ msgid "Company UID (CHE-123.456.789, optional)"
 msgstr "IDE de l’entreprise (CHE-123.456.789, facultatif)"
 
 msgid "The UID is invalid. Expected format: CHE-123.456.789."
-msgstr "Le numéro IDE n’est pas valide. Format attendu : CHE-123.456.789."
+msgstr "Le numéro IDE est invalide. Format attendu : CHE-123.456.789."
 
 #. translators: %1$s: UID in the format CHE-123.456.789
 #, php-format

@@ -7,14 +7,16 @@ until docker compose exec -T wp test -f /var/www/html/wp-config.php; do sleep 2;
 until docker compose exec -T cli wp db query "SELECT 1" >/dev/null 2>&1; do sleep 2; done
 wp core is-installed 2>/dev/null || wp core install --url=http://localhost:8089 --title=UID-Test --admin_user=admin --admin_password=admin --admin_email=test@example.com --skip-email
 wp plugin is-installed woocommerce || wp plugin install woocommerce --activate
-wp plugin is-installed contact-form-7 || wp plugin install contact-form-7 --activate
-wp plugin activate woocommerce contact-form-7 strainovic-uid-check-schweiz
+# Ordner statt «wp plugin is-installed» und --skip-plugins: Ist WooCommerce 11.3 geladen, hält WP-CLI 3.0.1 jedes
+# Plugin und Sprachpaket für installiert und überspringt die Installation still
+docker compose exec -T cli test -d wp-content/plugins/contact-form-7 || wp plugin install contact-form-7 --skip-plugins
+wp plugin activate woocommerce contact-form-7 strainovic-uid-check-schweiz --skip-plugins
 # Basisversion allein prüfen: Erweiterungen (weitere strainovic-uid-check-*) deaktivieren, sie haben eigene Tests
 for p in $(wp plugin list --field=name --status=active | tr -d '\r' | grep '^strainovic-uid-check-' | grep -v '^strainovic-uid-check-schweiz$'); do
   wp plugin deactivate "$p" >/dev/null
 done
 # Sprachpakete für WordPress und WooCommerce, damit die Seite rundum in der Sprache ist; Grundsprache der Suite ist de_CH
-wp language core install de_CH fr_FR it_IT >/dev/null
+wp language core install de_CH fr_FR it_IT --skip-plugins >/dev/null
 wp language plugin install --all de_CH fr_FR it_IT >/dev/null
 wp site switch-language de_CH >/dev/null
 wp transient delete --all >/dev/null
